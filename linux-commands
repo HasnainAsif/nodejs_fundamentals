@@ -1,0 +1,102 @@
+LINUX COMMANDS:
+
+whoami --> returns current loggedin user
+
+cd --> Change Directory to start of terminal base
+cd.. --> Change Directory to previous
+cd test/base --> Change Directory to text/base
+
+pwd --> Check current directory
+
+mkdir --> create directory
+touch --> Create file e.g; command: touch file1.txt -- will create file1.txt file
+cat --> Read content of current file
+mv --> move file from one directory to another or change file name
+rm --> remove file e.g; 
+	command: rm file1.txt -- will remove file1.txt
+	command: rm -rf dir1 -- will remove "dir1" directory
+
+ls --> list files in current directory
+	- ls mytext* -- return list of all files starting with name mytext
+ls -a --> list files and hidden ones also in current directory
+
+clear --> cleans up terminal
+vim --> text editor
+	- "i" will be used to insert some text
+	- ":wq" will be used to write and quit terminal
+
+echo --> output variable or text e.g; 
+	- Write name="John" in terminal -- name variable is declared on terminal
+	  Command: echo $name -- gives output of name variable
+	- echo=ASD -- will print ASD
+	
+
+man --> Get detail about commands e.g; 
+	- command: man cat -- will display description on cat command
+	- command: man ASCII -- will display detail of ASCII numbers
+	- command: man ascii | head -30 | tail -10 -- will return last 10 lines from 1st 30 lines of output from man comand. DETAIL: head will pick 1st 30 lines from man command and tail will pick last 10 lines from that 30 lines
+	
+echo Myname > text.txt --> create text.txt file and write result of echo command into text file
+	-- we can also use man, cat etc; commands instead of echo
+
+xdg-open <directory path> --> open file explorer -- open a folder / directory
+which node --> return path of executable file(binary file) -- in our case its node
+	- just like node; cat, man, ls, mongo, mongodb-compass  can also be used
+	
+kill <pid> --> kill a process
+
+ifconfig --> configure and manage network interfaces; It can perform following tasks
+	- assign addresses
+	- display configuration
+	- modify parameters
+	- troubleshoot
+	
+pwd --> (print working directory) -- it will return complete path
+	
+chsh -s /bin/zsh --> Change default shell to zsh (NOTE: zsh should be installed in our OS)
+
+type echo --> type returns type of command. In our case, it will return "builtin" for echo
+	-- types can be: alias, functions, builtin functions, path
+	
+echo $SHELL --> return our current shell. it could be bash, zsh etc
+echo $$ --> returns process id
+echo $PATH | tr ':' '\n' --> list all global paths that are available for our bash shell
+PATH="$PATH:/Users/<user_name>/Download" --> It will add Downloads folder to global paths
+	-- It can be used to add path for nvm, node, python etc
+	
+export env_foo="foo" --> defining an environment variable of env_foo, in our current bash terminal. If we want this environment variable to be available in all new bash termianals, add this to ~/.bashrc file
+env --> return list of all available environment variables
+	
+
+
+create 100 files: 
+	for i in {1..100}; do touch "index$i.css"; done
+
+move files from one folder to another which match specific patters
+	mv *.html html
+	
+
+
+
+echo 'some string' | tr ' ' '\n' --> give output of "echo" command to "tr"(translation) command using |. "tr" will replace space with new line.
+
+
+echo $SHELL --> returns our default shell application -- default shell can be bash, zsh; based on our operating sytem
+
+cat /etc/shells --> returns list of available shells in our machine
+chsh -s /bin/dash --> change default shell to dash
+/bin/bash --version --> returns version of bash executable file(binary file)
+
+
+
+
+console.log(process.cwd()) // return current working directory of parent process. It can be changed by parent process, when parent process is spawning nodejs application.
+
+Lets say, our nodeJs application is at "/Users/User1/Desktop/courses/project", from root of our OS.
+
+Our terminal is at "/Users/User1/Desktop" and we run our nodejs application using "node /courses/project".
+
+Now, there is a file app.js in project folder. If we do "console.log(process.cwd())" in app.js, it will return "/Users/User1/Desktop", which is current working directory of bash terminal and bash terminal is parent process which spawned our nodejs process(application).
+
+
+
